@@ -1,0 +1,17 @@
+identity:
+  author: "youjunl"
+  name: "langextract"
+  label:
+    en_US: "langextract"
+    zh_Hans: "langextract"
+    pt_BR: "langextract"
+  description:
+    en_US: "Tool"
+    zh_Hans: "Tool"
+    pt_BR: "Tool"
+  icon: "icon.svg"
+tools:
+  - tools/langextract.yaml
+extra:
+  python:
+    source: provider/langextract.py

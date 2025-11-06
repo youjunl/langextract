@@ -1,0 +1,123 @@
+manifest_version: "1.0"
+version: "1.0.0"
+
+identity:
+  name: "langextract"
+  author: "youjunl"
+  label:
+    en_US: "langextract"
+    zh_Hans: "langextract"
+
+description:
+  human:
+    en_US: "A tool for invoking a large language model"
+    zh_Hans: "用于调用大型语言模型的工具"
+  llm: "A tool for invoking a large language model"
+
+parameters:
+  - name: "text"
+    type: "string"
+    required: true
+    label:
+      en_US: "Text string"
+      zh_Hans: "提取目标文本"
+    human_description:
+      en_US: "Source content"
+      zh_Hans: "原文内容"
+    llm_description: "key words for searching"
+    form: "llm"
+
+  - name: "prompt"
+    type: "string"
+    required: true
+    label:
+      en_US: "Prompt string"
+      zh_Hans: "提示字符串"
+      pt_BR: "Prompt string"
+    human_description:
+      en_US: "used for extraction"
+      zh_Hans: "用于提取目标"
+      pt_BR: "used for extraction"
+    llm_description: "prompt used for extraction"
+    form: "llm"
+
+  - name: "examples"
+    type: "string"
+    required: true
+    label:
+      en_US: "examples"
+      zh_Hans: "提取例子"
+    human_description:
+      en_US: "examples"
+      zh_Hans: "提供一个例子或多个例子。例子：{text:'文本内容', extractions:[{class:'类别', text:'提取值', attributes:{'属性名':'属性值'}}]}"
+    llm_description: "prompt used for extraction"
+    form: "llm"
+
+  - name: "extraction_passes"
+    type: "number"
+    required: false
+    label:
+      en_US: "number of multiple passes"
+      zh_Hans: "多轮提取次数"
+    human_description:
+      en_US: "Number of sequential extraction attempts to improve recall and find additional entities. Defaults to 1 (standard single extraction). When > 1, the system performs multiple independent extractions and merges non-overlapping results (first extraction wins for overlaps). WARNING: Each additional pass reprocesses tokens, potentially increasing API costs. For example, extraction_passes=3 reprocesses tokens 3x."
+      zh_Hans: "多轮提取尝试的次数，以提高召回率并找到更多实体。默认为1（标准单次提取）。当大于1时，系统会执行多次独立提取并合并不重叠的结果（对于重叠部分，优先保留第一次提取的结果）。警告：每增加一次提取轮次都会重新处理文本，可能会增加API成本。例如，extraction_passes=3表示文本会被处理3次。"
+    llm_description: "Number of sequential extraction attempts to improve recall and find additional entities. Defaults to 1 (standard single extraction). When > 1, the system performs multiple independent extractions and merges non-overlapping results (first extraction wins for overlaps). WARNING: Each additional pass reprocesses tokens, potentially increasing API costs. For example, extraction_passes=3 reprocesses tokens 3x."
+    form: "llm"
+    default: 1
+
+  - name: "max_workers"
+    type: "number"
+    required: false
+    label:
+      en_US: "Maximum parallel workers for concurrent processing"
+      zh_Hans: "最大并行工作线程数"
+    human_description:
+      en_US: "Effective parallelization is limited by min(batch_length, max_workers). Supported by Gemini models. Defaults to 10."
+      zh_Hans: "有效的并行处理受限于min(batch_length, max_workers)，默认为10。"
+    llm_description: "Effective parallelization is limited by min(batch_length, max_workers). Supported by Gemini models. Defaults to 10."
+    form: "llm"
+    default: 10
+
+  - name: "batch_length"
+    type: "number"
+    required: false
+    label:
+      en_US: "Number of text chunks processed per batch."
+      zh_Hans: "每个批次处理的文本块数量"
+    human_description:
+      en_US: "Higher values enable greater parallelization when batch_length >= max_workers. Defaults to 10."
+      zh_Hans: "当batch_length >= max_workers时，更高的值可以实现更大的并行处理，默认为10"
+    llm_description: "Effective parallelization is limited by min(batch_length, max_workers). Supported by Gemini models. Defaults to 10."
+    form: "llm"
+    default: 10
+
+  - name: "max_char_buffer"
+    type: "number"
+    required: false
+    label:
+      en_US: "Max number of characters for inference."
+      zh_Hans: "推理的最大字符数。"
+    human_description:
+      en_US: "Smaller contexts for better accuracy"
+      zh_Hans: "更小的上下文以获得更好的准确性"
+    llm_description: "Smaller contexts for better accuracy."
+    form: "llm"
+    default: 1000
+
+  - name: "model"
+    type: "model-selector"
+    scope: "llm"
+    required: true
+    label:
+      en_US: "Model"
+      zh_Hans: "使用的模型"
+    human_description:
+      en_US: "Model"
+      zh_Hans: "使用的模型"
+    llm_description: "which Model to invoke"
+    form: "form"
+
+extra:
+  python:
+    source: "tools/langextract.py"

@@ -1,0 +1,42 @@
+version: 0.0.2
+type: plugin
+author: youjunl
+name: langextract
+label:
+  en_US: langextract
+  ja_JP: langextract
+  zh_Hans: langextract
+  pt_BR: langextract
+description:
+  en_US: Tool
+  ja_JP: Tool
+  zh_Hans: Tool
+  pt_BR: Tool
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission:
+    model:
+      enabled: true
+      llm: true
+      text_embedding: true
+      rerank: true
+      tts: true
+      speech2text: true
+      moderation: true
+plugins:
+  tools:
+    - provider/langextract.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.4.0
+created_at: 2025-11-05T01:34:38.7199629+08:00
+privacy: PRIVACY.md
+verified: false
